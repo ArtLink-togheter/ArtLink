@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtLink — Gestión de Usuarios</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    body { background: var(--bg-base); }
+    .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 64px); }
+    .sidebar { background: var(--bg-surface); border-right: 1px solid var(--border); padding: 1.5rem 1rem; }
+    .sidebar h3 { font-size: .75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .75rem; padding: 0 .5rem; }
+    .sidebar a { display: flex; align-items: center; gap: .6rem; padding: .65rem .75rem; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; font-size: .88rem; margin-bottom: .25rem; }
+    .sidebar a:hover, .sidebar a.active { background: rgba(124,58,237,.1); color: var(--purple-300); }
+    .main { padding: 2rem; }
+    .filters { display: flex; gap: .75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .filters select { padding: .5rem .75rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-primary); font-size: .85rem; }
+    .panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.5rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: .65rem .85rem; font-size: .75rem; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    td { padding: .85rem; font-size: .88rem; border-bottom: 1px solid rgba(42,42,69,.4); }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index_artlink.html" class="nav-logo">ArtLink</a>
+  <div class="nav-actions"><span class="badge badge-purple">Administrador</span><div class="avatar">AD</div></div>
+</nav>
+
+<div class="admin-layout">
+  <aside class="sidebar">
+    <h3>Módulos</h3>
+      <a href="admin_artlink.html"> Informe general</a>
+    <a href="roles_artlink.html"> Roles y permisos</a>
+    <a href="usuarios_artlink.html" class="active"> Usuarios</a>
+    <a href="moderacion_artlink.html"> Moderación</a>
+  </aside>
+
+  <main class="main">
+    <h1 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:1.25rem">Gestión de Usuarios — RF-2.1, RF-2.3, RF-7.1</h1>
+
+    <div class="filters">
+      <select><option>Todos los roles</option><option>Artista</option><option>Papelería</option><option>Administrador</option></select>
+      <select><option>Todos los estados</option><option>Activo</option><option>Inactivo</option></select>
+      <button class="btn btn-outline btn-sm">Exportar informe (RF-2.7)</button>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Teléfono</th><th>Último login</th><th>Estado</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>4</td><td>María Artista</td><td>maria@artlink.co</td>
+            <td><span class="badge badge-purple">Artista</span></td><td>310 111 2233</td>
+            <td>Hoy, 3:00 pm</td><td><span class="badge badge-green">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm"></button> <button class="btn btn-danger btn-sm">Inactivar</button></td>
+          </tr>
+          <tr>
+            <td>5</td><td>Valentina Ríos</td><td>valentina@artlink.co</td>
+            <td><span class="badge badge-purple">Artista</span></td><td>310 222 3344</td>
+            <td>Hoy, 2:35 pm</td><td><span class="badge badge-green">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm"></button> <button class="btn btn-danger btn-sm">Inactivar</button></td>
+          </tr>
+          <tr>
+            <td>2</td><td>Papelería El Artista</td><td>elartista@correo.com</td>
+            <td><span class="badge badge-blue">Papelería</span></td><td>300 123 4567</td>
+            <td>Hoy, 9:15 am</td><td><span class="badge badge-green">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm"></button> <button class="btn btn-danger btn-sm">Inactivar</button></td>
+          </tr>
+          <tr>
+            <td>1</td><td>Admin Sistema</td><td>admin@artlink.co</td>
+            <td><span class="badge badge-yellow">Administrador</span></td><td>300 000 0000</td>
+            <td>Hoy, 8:00 am</td><td><span class="badge badge-green">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm"></button></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:.78rem;color:var(--text-muted);margin-top:1rem">RN-2.3: Usuario inactivo no puede iniciar sesión. RN-2.4: 5 intentos fallidos bloquean 15 min (trigger trg_bloqueo_intentos_fallidos).</p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

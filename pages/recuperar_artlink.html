@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtLink — Recuperar Contraseña</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    body {
+      display: grid; place-items: center; min-height: 100vh;
+      background: var(--bg-base); padding: 2rem 1rem;
+      background-image:
+        radial-gradient(ellipse 60% 50% at 20% 10%, rgba(124,58,237,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 90%, rgba(236,72,153,.14) 0%, transparent 60%);
+    }
+    .auth-wrapper { width: 100%; max-width: 440px; animation: fadeIn .5s ease both; }
+    .auth-logo { text-align: center; margin-bottom: 2rem; }
+    .auth-logo span {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+      background: var(--gradient-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .auth-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 2rem;
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+    }
+    .form-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin-bottom: .4rem; }
+    .form-subtitle { font-size: .88rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.5; }
+    .form-fields { display: flex; flex-direction: column; gap: 1.1rem; }
+    .rn-note {
+      font-size: .78rem; color: var(--text-muted);
+      background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.15);
+      border-radius: var(--radius-md); padding: .75rem; line-height: 1.5;
+    }
+    .back-link { display: block; text-align: center; margin-top: 1.25rem; font-size: .85rem; color: var(--purple-400); text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    #success-msg { display: none; text-align: center; }
+    #success-msg .ico { font-size: 3rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-logo"><span>ArtLink</span></div>
+
+  <div class="auth-card">
+    <div id="form-panel">
+      <h2 class="form-title">Recuperar contraseña</h2>
+      <p class="form-subtitle">RF-2.5 — Ingresa tu correo registrado y te enviaremos un enlace de recuperación.</p>
+      <div class="form-fields">
+        <div class="input-group">
+          <label class="input-label">Correo electrónico</label>
+          <div class="input-icon-wrap">
+            <span class="icon">✉</span>
+            <input type="email" class="input" placeholder="tu@correo.com" id="correo" />
+          </div>
+        </div>
+        <p class="rn-note">RN-2.5: El enlace caduca a los 30 minutos. Solo es válido un enlace a la vez. Se genera un token temporal en la tabla <code>usuarios</code>.</p>
+        <button class="btn btn-primary btn-full btn-lg" onclick="enviarRecuperacion()">Enviar enlace</button>
+      </div>
+    </div>
+
+    <div id="success-msg">
+      <div class="ico">📧</div>
+      <h2 class="form-title">Revisa tu correo</h2>
+      <p class="form-subtitle">Si el correo está registrado, recibirás un enlace válido por 30 minutos para restablecer tu contraseña.</p>
+      <a href="login_artlink.html" class="btn btn-primary btn-full">Volver a iniciar sesión</a>
+    </div>
+
+    <a href="login_artlink.html" class="back-link" id="back-link">← Volver al inicio de sesión</a>
+  </div>
+</div>
+
+<script>
+function enviarRecuperacion() {
+  const correo = document.getElementById('correo').value.trim();
+  if (!correo) { alert('Ingresa tu correo electrónico.'); return; }
+  document.getElementById('form-panel').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+  document.getElementById('back-link').style.display = 'none';
+}
+</script>
+</body>
+</html>

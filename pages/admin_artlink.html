@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtLink — Panel Administrador</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    body { background: var(--bg-base); }
+    .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 64px); }
+    .sidebar {
+      background: var(--bg-surface); border-right: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+    }
+    .sidebar h3 { font-size: .75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .75rem; padding: 0 .5rem; }
+    .sidebar a {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .65rem .75rem; border-radius: var(--radius-md);
+      color: var(--text-secondary); text-decoration: none; font-size: .88rem; margin-bottom: .25rem;
+    }
+    .sidebar a:hover, .sidebar a.active { background: rgba(124,58,237,.1); color: var(--purple-300); }
+    .main { padding: 2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.25rem;
+    }
+    .stat-card .val { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
+    .stat-card .lbl { font-size: .8rem; color: var(--text-muted); margin-top: .2rem; }
+    .stat-purple .val { background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.5rem; }
+    .panel h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: .6rem .75rem; font-size: .75rem; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    td { padding: .75rem; font-size: .88rem; border-bottom: 1px solid rgba(42,42,69,.4); }
+    @media (max-width: 900px) { .admin-layout { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index_artlink.html" class="nav-logo">ArtLink</a>
+  <ul class="nav-links"><li><a href="admin_artlink.html" class="active">Administración</a></li></ul>
+  <div class="nav-actions">
+    <span class="badge badge-purple">Administrador</span>
+    <div class="avatar">AD</div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <aside class="sidebar">
+    <h3>Módulos</h3>
+    <a href="admin_artlink.html" class="active"> Informe general</a>
+    <a href="roles_artlink.html"> Roles y permisos</a>
+    <a href="usuarios_artlink.html">Usuarios</a>
+    <a href="moderacion_artlink.html"> Moderación</a>
+    <h3 style="margin-top:1.5rem">Sistema</h3>
+    <a href="login_artlink.html"> Cerrar sesión</a>
+  </aside>
+
+  <main class="main">
+    <h1 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:1.5rem">Informe General — RF-7.2</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-purple"><div class="val">47</div><div class="lbl">Usuarios activos</div></div>
+      <div class="stat-card"><div class="val" style="color:#34d399">32</div><div class="lbl">Artistas</div></div>
+      <div class="stat-card"><div class="val" style="color:var(--pink-400)">12</div><div class="lbl">Papelerías</div></div>
+      <div class="stat-card"><div class="val">8</div><div class="lbl">Tiendas activas</div></div>
+      <div class="stat-card"><div class="val">156</div><div class="lbl">Productos activos</div></div>
+      <div class="stat-card"><div class="val">89</div><div class="lbl">Total reservas</div></div>
+      <div class="stat-card"><div class="val" style="color:#fbbf24">14</div><div class="lbl">Pendientes</div></div>
+      <div class="stat-card"><div class="val" style="color:#60a5fa">31</div><div class="lbl">Confirmadas</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Vista: vista_informe_general</h2>
+      <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem">Datos desde la base de datos MySQL — generado: 29/06/2026</p>
+      <table>
+        <thead><tr><th>Indicador</th><th>Valor</th><th>Fuente</th></tr></thead>
+        <tbody>
+          <tr><td>Total usuarios por rol</td><td>32 Artistas · 12 Papelerías · 3 Admin</td><td>usuarios + roles</td></tr>
+          <tr><td>Total tiendas activas</td><td>8</td><td>tiendas</td></tr>
+          <tr><td>Total productos</td><td>156 activos / 23 inactivos</td><td>productos</td></tr>
+          <tr><td>Reservas por estado</td><td>14 Pend · 31 Conf · 22 Listas · 22 Canc</td><td>pedidos</td></tr>
+          <tr><td>Términos más buscados</td><td>lienzo 40x50 (48) · delineador (35)</td><td>vista_terminos_mas_buscados</td></tr>
+          <tr><td>Tiendas más consultadas</td><td>Papelería El Artista (247)</td><td>vista_tiendas_mas_consultadas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

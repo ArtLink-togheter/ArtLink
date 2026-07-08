@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtLink — Gestión de Pedidos</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    body { background: var(--bg-base); }
+    .page-content { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .page-header h1 { font-family: var(--font-display); font-size: 1.6rem; }
+
+    
+    .status-tabs {
+      display: flex;
+      gap: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: .3rem;
+      margin-bottom: 1.5rem;
+    }
+    .status-tab {
+      flex: 1;
+      padding: .65rem 1rem;
+      border-radius: var(--radius-md);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+    }
+    .status-tab .tab-count {
+      background: var(--bg-card);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: .72rem;
+    }
+    .status-tab.active {
+      background: var(--gradient-main);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(124,58,237,.3);
+    }
+    .status-tab.active .tab-count { background: rgba(255,255,255,.2); }
+
+  
+    .orders-list { display: flex; flex-direction: column; gap: .75rem; }
+
+    .order-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.5rem;
+      transition: border-color .2s;
+      animation: fadeIn .3s ease both;
+    }
+    .order-card:hover { border-color: rgba(124,58,237,.3); }
+
+    .order-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .order-header-left { display: flex; align-items: center; gap: .75rem; }
+
+    .artist-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .order-artist-name { font-weight: 600; font-size: .95rem; }
+    .order-id-date { font-size: .78rem; color: var(--text-muted); margin-top: .1rem; }
+
+    .order-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+    .order-total-big { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  
+    .order-products-list {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: .75rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+    .order-product-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .88rem;
+    }
+    .order-product-item span { color: var(--text-secondary); }
+    .order-product-item strong { color: var(--text-primary); }
+
+    .order-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .order-datetime { font-size: .78rem; color: var(--text-muted); }
+
+    .order-actions { display: flex; gap: .5rem; }
+
+ 
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn .3s ease; }
+
+    .empty-tab {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+    .empty-tab .ico { font-size: 3rem; margin-bottom: .75rem; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index_artlink.html" class="nav-logo">ArtLink</a>
+  <ul class="nav-links">
+    <li><a href="dashb_artlink.html">Mi tienda</a></li>
+    <li><a href="pedidos_artlink.html" class="active">Pedidos</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="bell-btn">
+      
+      <span class="bell-badge">4</span>
+    </button>
+    <div class="avatar">PE</div>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="page-header">
+    <h1> Gestión de Pedidos</h1>
+    <span style="font-size:.88rem;color:var(--text-muted)">Papelería El Artista</span>
+  </div>
+
+ 
+  <div class="status-tabs">
+    <button class="status-tab active" onclick="switchStatus('pendiente', this)">
+      Pendientes <span class="tab-count">4</span>
+    </button>
+    <button class="status-tab" onclick="switchStatus('confirmado', this)">
+      Confirmados <span class="tab-count">2</span>
+    </button>
+    <button class="status-tab" onclick="switchStatus('listo', this)">
+      Listos para recoger <span class="tab-count">1</span>
+    </button>
+    <button class="status-tab" onclick="switchStatus('cancelado', this)">
+      Cancelados <span class="tab-count">3</span>
+    </button>
+  </div>
+
+  
+  <div id="tab-pendiente" class="tab-panel active">
+    <div class="orders-list">
+
+      <div class="order-card">
+        <div class="order-card-header">
+          <div class="order-header-left">
+            <div class="artist-avatar">VR</div>
+            <div>
+              <div class="order-artist-name">Valentina Ríos</div>
+              <div class="order-id-date">Pedido #00142 · Hoy, 2:35 pm</div>
+            </div>
+          </div>
+          <div class="order-header-right">
+            <div class="order-total-big">$52.000</div>
+            <span class="badge badge-yellow">Pendiente</span>
+          </div>
+        </div>
+        <div class="order-products-list">
+          <div class="order-product-item"><span>Lienzo 40x50 cm × 2</span><strong>$37.000</strong></div>
+          <div class="order-product-item"><span>Delineador negro × 5</span><strong>$21.000</strong></div>
+        </div>
+        <div class="order-card-footer">
+          <div class="order-datetime"> Hoy, 2:35 pm · Medellín</div>
+          <div class="order-actions">
+            <button class="btn btn-success btn-sm" onclick="changeOrderStatus(this,'Confirmado','badge-blue')">✓ Confirmar</button>
+            <button class="btn btn-danger btn-sm" onclick="changeOrderStatus(this,'Cancelado','badge-red')">✕ Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-card">
+        <div class="order-card-header">
+          <div class="order-header-left">
+            <div class="artist-avatar" style="background:linear-gradient(135deg,#ec4899,#f472b6)">CM</div>
+            <div>
+              <div class="order-artist-name">Carlos Medina</div>
+              <div class="order-id-date">Pedido #00143 · Hoy, 3:10 pm</div>
+            </div>
+          </div>
+          <div class="order-header-right">
+            <div class="order-total-big">$28.000</div>
+            <span class="badge badge-yellow">Pendiente</span>
+          </div>
+        </div>
+        <div class="order-products-list">
+          <div class="order-product-item"><span>Sketchbook A4 × 1</span><strong>$28.000</strong></div>
+        </div>
+        <div class="order-card-footer">
+          <div class="order-datetime"> Hoy, 3:10 pm · Medellín</div>
+          <div class="order-actions">
+            <button class="btn btn-success btn-sm" onclick="changeOrderStatus(this,'Confirmado','badge-blue')">✓ Confirmar</button>
+            <button class="btn btn-danger btn-sm" onclick="changeOrderStatus(this,'Cancelado','badge-red')">✕ Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-card">
+        <div class="order-card-header">
+          <div class="order-header-left">
+            <div class="artist-avatar" style="background:linear-gradient(135deg,#059669,#34d399)">LG</div>
+            <div>
+              <div class="order-artist-name">Laura García</div>
+              <div class="order-id-date">Pedido #00140 · Ayer, 6:45 pm</div>
+            </div>
+          </div>
+          <div class="order-header-right">
+            <div class="order-total-big">$90.000</div>
+            <span class="badge badge-yellow">Pendiente</span>
+          </div>
+        </div>
+        <div class="order-products-list">
+          <div class="order-product-item"><span>Bitácora cuero A5 × 2</span><strong>$90.000</strong></div>
+        </div>
+        <div class="order-card-footer">
+          <div class="order-datetime"> Ayer, 6:45 pm · Medellín</div>
+          <div class="order-actions">
+            <button class="btn btn-success btn-sm" onclick="changeOrderStatus(this,'Confirmado','badge-blue')">✓ Confirmar</button>
+            <button class="btn btn-danger btn-sm" onclick="changeOrderStatus(this,'Cancelado','badge-red')">✕ Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div id="tab-confirmado" class="tab-panel">
+    <div class="orders-list">
+      <div class="order-card">
+        <div class="order-card-header">
+          <div class="order-header-left">
+            <div class="artist-avatar" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">SM</div>
+            <div>
+              <div class="order-artist-name">Sebastián Mora</div>
+              <div class="order-id-date">Pedido #00141 · Hoy, 11:18 am</div>
+            </div>
+          </div>
+          <div class="order-header-right">
+            <div class="order-total-big">$124.000</div>
+            <span class="badge badge-blue">Confirmado</span>
+          </div>
+        </div>
+        <div class="order-products-list">
+          <div class="order-product-item"><span>Sketchbook A4 × 1</span><strong>$28.000</strong></div>
+          <div class="order-product-item"><span>Acrílico Titan 200ml × 3</span><strong>$96.000</strong></div>
+        </div>
+        <div class="order-card-footer">
+          <div class="order-datetime"> Hoy, 11:18 am · Medellín</div>
+          <div class="order-actions">
+            <button class="btn btn-warning btn-sm" onclick="changeOrderStatus(this,'Listo para recoger','badge-green')">📦 Marcar como Listo</button>
+            <button class="btn btn-danger btn-sm" onclick="changeOrderStatus(this,'Cancelado','badge-red')">✕ Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="tab-listo" class="tab-panel">
+    <div class="orders-list">
+      <div class="order-card">
+        <div class="order-card-header">
+          <div class="order-header-left">
+            <div class="artist-avatar" style="background:linear-gradient(135deg,#d97706,#fbbf24)">ML</div>
+            <div>
+              <div class="order-artist-name">Mariana López</div>
+              <div class="order-id-date">Pedido #00139 · Ayer, 4:50 pm</div>
+            </div>
+          </div>
+          <div class="order-header-right">
+            <div class="order-total-big">$90.000</div>
+            <span class="badge badge-green">Listo para recoger</span>
+          </div>
+        </div>
+        <div class="order-products-list">
+          <div class="order-product-item"><span>Bitácora cuero A5 × 2</span><strong>$90.000</strong></div>
+        </div>
+        <div class="order-card-footer">
+          <div class="order-datetime">Ayer, 4:50 pm · El artista viene a recoger hoy</div>
+          <div class="order-actions">
+            <button class="btn btn-ghost btn-sm" style="opacity:.4;cursor:default"> Ya está listo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="tab-cancelado" class="tab-panel">
+    <div class="orders-list">
+      <div class="order-card" style="opacity:.6">
+        <div class="order-card-header">
+          <div class="order-header-left">
+            <div class="artist-avatar" style="background:#374151">RP</div>
+            <div>
+              <div class="order-artist-name">Ricardo Pérez</div>
+              <div class="order-id-date">Pedido #00138 · Hace 2 días</div>
+            </div>
+          </div>
+          <div class="order-header-right">
+            <div class="order-total-big" style="-webkit-text-fill-color:var(--text-muted);background:none;color:var(--text-muted)">$45.000</div>
+            <span class="badge badge-red">Cancelado</span>
+          </div>
+        </div>
+        <div class="order-products-list" style="opacity:.6">
+          <div class="order-product-item"><span>Lienzo 40x50 × 1</span><strong>$18.500</strong></div>
+          <div class="order-product-item"><span>Bitácora cuero × 1</span><strong>$45.000</strong></div>
+        </div>
+        <div class="order-card-footer">
+          <div class="order-datetime">Hace 2 días · Cancelado por la papelería</div>
+          <div class="order-actions">
+            <span style="font-size:.78rem;color:var(--text-muted)">Sin acciones disponibles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchStatus(status, btn) {
+  document.querySelectorAll('.status-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + status).classList.add('active');
+}
+
+function changeOrderStatus(btn, newStatus, badgeClass) {
+  const card = btn.closest('.order-card');
+  const badge = card.querySelector('.badge');
+  const statusMap = {
+    'Confirmado':         'badge-blue',
+    'Listo para recoger': 'badge-green',
+    'Cancelado':          'badge-red',
+  };
+  badge.className = 'badge ' + badgeClass;
+  badge.textContent = newStatus;
+
+  
+  const actionsDiv = card.querySelector('.order-actions');
+  if (newStatus === 'Confirmado') {
+    actionsDiv.innerHTML = `
+      <button class="btn btn-warning btn-sm" onclick="changeOrderStatus(this,'Listo para recoger','badge-green')"> Marcar como Listo</button>
+      <button class="btn btn-danger btn-sm" onclick="changeOrderStatus(this,'Cancelado','badge-red')">✕ Cancelar</button>`;
+  } else if (newStatus === 'Listo para recoger') {
+    actionsDiv.innerHTML = `<button class="btn btn-ghost btn-sm" style="opacity:.4;cursor:default"> Ya está listo</button>`;
+  } else if (newStatus === 'Cancelado') {
+    actionsDiv.innerHTML = `<span style="font-size:.78rem;color:var(--text-muted)">Sin acciones disponibles</span>`;
+    card.style.opacity = '.6';
+  }
+}
+</script>
+</body>
+</html>

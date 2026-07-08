@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtLink — Reserva Confirmada</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    body { background: var(--bg-base); display: grid; place-items: center; min-height: 100vh; padding: 2rem; }
+    .confirm-wrap { width: 100%; max-width: 640px; animation: fadeIn .5s ease both; }
+    .confirm-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+    }
+    .confirm-header {
+      text-align: center;
+      padding: 2.5rem 2rem 1.5rem;
+      background: var(--gradient-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .check-circle {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(16,185,129,.15);
+      border: 2px solid #34d399;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1rem;
+      animation: circleGrow .4s ease both;
+    }
+    .confirm-header h1 { font-size: 1.5rem; margin-bottom: .4rem; }
+    .confirm-header p { color: var(--text-muted); font-size: .9rem; }
+    .confirm-body { padding: 1.5rem 2rem 2rem; }
+    .reserva-id {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--purple-300);
+      margin-bottom: 1.5rem;
+    }
+    .store-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .store-block h3 { font-size: .95rem; margin-bottom: .75rem; display: flex; align-items: center; gap: .5rem; }
+    .item-row {
+      display: flex; justify-content: space-between;
+      font-size: .88rem; padding: .35rem 0;
+      border-bottom: 1px solid rgba(42,42,69,.4);
+    }
+    .item-row:last-child { border-bottom: none; }
+    .store-total { text-align: right; font-weight: 700; margin-top: .5rem; font-size: .95rem; }
+    .contact-info {
+      font-size: .82rem; color: var(--text-secondary);
+      margin-top: .75rem; padding-top: .75rem;
+      border-top: 1px solid var(--border);
+    }
+    .alert-box {
+      background: rgba(124,58,237,.08);
+      border: 1px solid rgba(124,58,237,.2);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-size: .85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 1.25rem 0;
+    }
+    .grand-total {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0; border-top: 1px solid var(--border);
+      margin-top: .5rem;
+    }
+    .grand-total span { font-weight: 600; }
+    .grand-total strong {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      background: var(--gradient-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .confirm-actions { display: flex; gap: .75rem; margin-top: 1.25rem; }
+  </style>
+</head>
+<body>
+
+<div class="confirm-wrap">
+  <div class="confirm-card">
+    <div class="confirm-header">
+      <div class="check-circle">✓</div>
+      <h1>¡Reserva generada con éxito!</h1>
+      <p>RF-6.4 — Resumen de reserva sin pasarela de pago</p>
+    </div>
+    <div class="confirm-body">
+      <div class="reserva-id">Reserva #00144 · 29/06/2026 · 4:15 pm</div>
+
+      <div class="store-block">
+        <h3> Papelería El Artista</h3>
+        <div class="item-row"><span>Lienzo 40x50 cm × 2</span><strong>$37.000</strong></div>
+        <div class="item-row"><span>Delineador negro × 5</span><strong>$21.000</strong></div>
+        <div class="item-row"><span>Bitácora cuero A5 × 1</span><strong>$45.000</strong></div>
+        <div class="store-total">Subtotal: $103.000</div>
+        <div class="contact-info">
+           Cr 45 #52-30, Laureles, Medellín<br>
+           +57 300 123 4567 ·  condongomez@correo.com<br>
+           Lun – Sáb, 8:00 am – 7:00 pm
+        </div>
+      </div>
+
+      <div class="store-block">
+        <h3> Distribuidora Bellas Artes</h3>
+        <div class="item-row"><span>Acrílico Titan 200ml × 2</span><strong>$64.000</strong></div>
+        <div class="store-total">Subtotal: $64.000</div>
+        <div class="contact-info">
+           Av El Poblado #16-43, Medellín<br>
+           +57 301 987 6543 · ✉ bellasartes@correo.com<br>
+           Lun – Vie, 9:00 am – 6:00 pm
+        </div>
+      </div>
+
+      <div class="alert-box">
+         <strong>¿Cómo recoger tu pedido?</strong><br>
+        Acude presencialmente a cada tienda o coordina por WhatsApp. ArtLink no procesa pagos en línea. La papelería recibirá una notificación automática (RF-6.6).
+      </div>
+
+      <div class="grand-total">
+        <span>Total estimado</span>
+        <strong>$167.000</strong>
+      </div>
+
+      <div class="confirm-actions">
+        <a href="geo_artlink.html" class="btn btn-primary btn-full">Seguir buscando</a>
+        <a href="carrito_artlink.html" class="btn btn-outline btn-full">Ver carrito</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

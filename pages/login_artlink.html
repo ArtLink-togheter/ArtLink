@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtLink — Ingresar</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      background: var(--bg-base);
+      padding: 2rem 1rem;
+      background-image:
+        radial-gradient(ellipse 60% 50% at 20% 10%, rgba(124,58,237,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 90%, rgba(236,72,153,.14) 0%, transparent 60%);
+    }
+
+    .auth-wrapper {
+      width: 100%;
+      max-width: 480px;
+      animation: fadeIn .5s ease both;
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .auth-logo span {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .auth-logo p {
+      font-size: .85rem;
+      color: var(--text-muted);
+      margin-top: .25rem;
+    }
+
+    .auth-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .tab-btn {
+      padding: 1rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .tab-btn.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--purple-500);
+      background: rgba(124,58,237,.06);
+    }
+    .tab-btn:hover:not(.active) { color: var(--text-secondary); }
+
+    /* Form panels */
+    .tab-panel { display: none; padding: 2rem; }
+    .tab-panel.active { display: block; animation: fadeIn .3s ease both; }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+    }
+    .form-subtitle { font-size: .88rem; color: var(--text-muted); margin-bottom: 1.75rem; }
+
+    .form-fields { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    /* Role selector */
+    .role-label {
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+    .role-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+    }
+    .role-card {
+      position: relative;
+      cursor: pointer;
+    }
+    .role-card input { position: absolute; opacity: 0; }
+    .role-card-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .6rem;
+      padding: 1.1rem .75rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      transition: all .2s;
+      text-align: center;
+    }
+    .role-card input:checked + .role-card-inner {
+      border-color: var(--purple-500);
+      background: rgba(124,58,237,.1);
+      box-shadow: 0 0 0 3px rgba(124,58,237,.12);
+    }
+    .role-card-inner:hover { border-color: var(--purple-400); }
+    .role-icon {
+      font-size: 1.8rem;
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient-soft);
+    }
+    .role-card-name { font-weight: 600; font-size: .95rem; }
+    .role-card-desc { font-size: .78rem; color: var(--text-muted); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: .5rem 0;
+      color: var(--text-muted);
+      font-size: .82rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .forgot-link {
+      font-size: .82rem;
+      color: var(--purple-400);
+      text-decoration: none;
+      text-align: right;
+      display: block;
+      margin-top: .25rem;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+
+    .terms {
+      font-size: .78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .terms a { color: var(--purple-400); text-decoration: none; }
+    .terms a:hover { text-decoration: underline; }
+
+    /* Nav links */
+    .nav-demo {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.5rem;
+    }
+    .nav-demo a {
+      font-size: .78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: .3rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: all .2s;
+    }
+    .nav-demo a:hover { border-color: var(--purple-400); color: var(--purple-400); }
+  </style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-logo">
+    <span>ArtLink</span>
+    <p>Conectando artistas con papelerías locales</p>
+  </div>
+
+  <div class="auth-card">
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login', this)">Iniciar Sesión</button>
+      <button class="tab-btn"        onclick="switchTab('register', this)">Registrarse</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="panel-login" class="tab-panel active">
+      <h2 class="form-title">Bienvenido de vuelta </h2>
+      <p class="form-subtitle">Ingresa a tu cuenta para continuar</p>
+
+      <div class="form-fields">
+        <div class="input-group">
+          <label class="input-label">Correo electrónico</label>
+          <div class="input-icon-wrap">
+            <span class="icon"></span>
+            <input type="email" class="input" placeholder="tu@correo.com" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Contraseña</label>
+          <div class="input-icon-wrap">
+                  <span class="icon"></span>
+            <input type="password" class="input" placeholder="••••••••" id="login-pass" />
+          </div>
+          <a href="recuperar_artlink.html" class="forgot-link">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button class="btn btn-primary btn-full btn-lg" onclick="window.location='geo_artlink.html'">
+          Ingresar
+        </button>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="panel-register" class="tab-panel">
+      <h2 class="form-title">Crea tu cuenta</h2>
+      <p class="form-subtitle">Únete a la comunidad ArtLink</p>
+
+      <div class="form-fields">
+        <div class="input-group">
+          <label class="input-label">Nombres</label>
+          <div class="input-icon-wrap">
+            <span class="icon"></span>
+            <input type="text" class="input" placeholder="Tus nombres" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Apellidos</label>
+          <div class="input-icon-wrap">
+            <span class="icon"></span>
+            <input type="text" class="input" placeholder="Tus apellidos" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Teléfono</label>
+          <div class="input-icon-wrap">
+            <span class="icon"></span>
+            <input type="tel" class="input" placeholder="300 123 4567" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Correo electrónico</label>
+          <div class="input-icon-wrap">
+            <span class="icon"></span>
+            <input type="email" class="input" placeholder="tu@correo.com" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Contraseña</label>
+          <div class="input-icon-wrap">
+            <span class="icon"></span>
+            <input type="password" class="input" placeholder="Mínimo 8 caracteres" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Confirmar contraseña</label>
+          <div class="input-icon-wrap">
+            <span class="icon"></span>
+            <input type="password" class="input" placeholder="Repite tu contraseña" />
+          </div>
+        </div>
+
+        <div>
+          <p class="role-label">¿Quién eres?</p>
+          <div class="role-cards">
+            <label class="role-card">
+              <input type="radio" name="role" value="artista" checked />
+              <div class="role-card-inner">
+                <div class="role-icon"></div>
+                <span class="role-card-name">Soy Artista</span>
+                <span class="role-card-desc">Busco materiales y comparo precios</span>
+              </div>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="role" value="papeleria" />
+              <div class="role-card-inner">
+                  <div class="role-icon"></div>
+                <span class="role-card-name">Soy Papelería</span>
+                <span class="role-card-desc">Publico mi catálogo y gestiono pedidos</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full btn-lg" onclick="window.location='geo_artlink.html'">
+          Crear cuenta
+        </button>
+
+        <p class="terms">
+          Al registrarte aceptas nuestros
+          <a href="#">Términos y condiciones</a> y la
+          <a href="#">Política de privacidad</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo navigation -->
+  <div class="nav-demo">
+    <span style="font-size:.75rem;color:var(--text-muted);align-self:center">Ver pantallas:</span>
+          <a href="geo_artlink.html"> Búsqueda</a>
+    <a href="dashb_artlink.html"> Papelería</a>
+    <a href="carrito_artlink.html"> Carrito</a>
+    <a href="pedidos_artlink.html"> Pedidos</a>
+    <a href="admin_artlink.html"> Admin</a>
+    <a href="confirmacion_artlink.html"> Confirmación</a>
+  </div>
+</div>
+
+<script>
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+</script>
+</body>
+</html>

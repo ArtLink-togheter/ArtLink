@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtLink — Mi Carrito</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    body { background: var(--bg-base); }
+
+    .cart-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+
+    .page-title {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .page-title h1 { font-family: var(--font-display); font-size: 1.6rem; }
+    .page-title span { font-size: .9rem; color: var(--text-muted); }
+
+ 
+    .store-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .store-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .store-group-name { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
+    .store-group-dist { font-size: .8rem; color: var(--pink-400); background: rgba(236,72,153,.1); border: 1px solid rgba(236,72,153,.2); padding: .2rem .6rem; border-radius: 999px; }
+    .store-group-subtotal { font-size: .85rem; color: var(--text-muted); }
+    .store-group-subtotal strong { color: var(--text-primary); font-family: var(--font-display); }
+
+
+    .product-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto auto auto;
+      gap: 1rem;
+      align-items: center;
+      padding: .9rem 1.25rem;
+      border-bottom: 1px solid rgba(42,42,69,.4);
+      transition: background .2s;
+    }
+    .product-row:last-child { border-bottom: none; }
+    .product-row:hover { background: rgba(124,58,237,.03); }
+
+    .product-img {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .product-info .product-name { font-weight: 500; font-size: .95rem; margin-bottom: .15rem; }
+    .product-info .product-category { font-size: .78rem; color: var(--text-muted); }
+
+    .product-price { font-size: .88rem; color: var(--text-secondary); text-align: right; white-space: nowrap; }
+    .product-price strong { display: block; font-size: .95rem; color: var(--text-primary); font-weight: 600; }
+
+   
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: .2rem .3rem;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+    .qty-btn:hover { background: rgba(124,58,237,.2); }
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    .subtotal { font-weight: 700; font-size: 1rem; white-space: nowrap; min-width: 70px; text-align: right; }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: .25rem;
+      border-radius: var(--radius-sm);
+      transition: all .2s;
+    }
+    .remove-btn:hover { color: #f87171; background: rgba(239,68,68,.1); }
+
+  
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      position: sticky;
+      top: 80px;
+    }
+
+    .summary-card h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 1.25rem; }
+
+    .summary-rows { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.25rem; }
+    .summary-row { display: flex; justify-content: space-between; font-size: .9rem; }
+    .summary-row span { color: var(--text-secondary); }
+    .summary-row strong { color: var(--text-primary); }
+
+    .summary-divider { height: 1px; background: var(--border); margin: .75rem 0; }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .summary-total-label { font-weight: 600; font-size: 1rem; }
+    .summary-total-val { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .summary-note {
+      font-size: .78rem;
+      color: var(--text-muted);
+      background: rgba(124,58,237,.06);
+      border: 1px solid rgba(124,58,237,.15);
+      border-radius: var(--radius-md);
+      padding: .75rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+ 
+    .empty-cart {
+      grid-column: 1 / 2;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+    }
+    .empty-cart.show { display: flex; }
+    .empty-illustration { font-size: 5rem; margin-bottom: 1rem; opacity: .5; }
+    .empty-cart h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: .5rem; }
+    .empty-cart p { color: var(--text-muted); margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index_artlink.html" class="nav-logo">ArtLink</a>
+  <ul class="nav-links">
+    <li><a href="geo_artlink.html">Buscar</a></li>
+    <li><a href="carrito_artlink.html" class="active">Carrito</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="avatar">MA</div>
+  </div>
+</nav>
+
+<div class="cart-layout">
+
+  <div class="page-title">
+      <h1>Mi Carrito</h1>
+    <span id="item-count">7 productos en 2 tiendas</span>
+  </div>
+
+
+  <div id="cart-items">
+
+   
+    <div class="store-group">
+      <div class="store-group-header">
+        <div class="store-group-name">
+          <span></span>
+          <span>Papelería El Artista</span>
+          <span class="store-group-dist">0.8 km</span>
+        </div>
+        <div class="store-group-subtotal">Subtotal: <strong>$75.400</strong></div>
+      </div>
+
+      <div class="product-row">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <div class="product-name">Lienzo 40x50 cm — Tela tensada</div>
+          <div class="product-category">Lienzos · Stock: 24</div>
+        </div>
+        <div class="product-price">$18.500 <strong>c/u</strong></div>
+        <div class="qty-selector">
+          <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+          <span class="qty-val">2</span>
+          <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+        </div>
+        <div class="subtotal" id="sub1">$37.000</div>
+        <button class="remove-btn" onclick="removeRow(this)">🗑</button>
+      </div>
+
+      <div class="product-row">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <div class="product-name">Delineador negro permanente</div>
+          <div class="product-category">Herramientas · Stock: 58</div>
+        </div>
+        <div class="product-price">$4.200 <strong>c/u</strong></div>
+        <div class="qty-selector">
+          <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+          <span class="qty-val">5</span>
+          <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+        </div>
+        <div class="subtotal">$21.000</div>
+        <button class="remove-btn" onclick="removeRow(this)">🗑</button>
+      </div>
+
+      <div class="product-row">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <div class="product-name">Bitácora cuero A5 — 200 hojas</div>
+          <div class="product-category">Sketchbooks · Stock: 11</div>
+        </div>
+        <div class="product-price">$45.000 <strong>c/u</strong></div>
+        <div class="qty-selector">
+          <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+          <span class="qty-val">1</span>
+          <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+        </div>
+        <div class="subtotal">$45.000</div>
+        <button class="remove-btn" onclick="removeRow(this)">🗑</button>
+      </div>
+    </div>
+
+   
+    <div class="store-group">
+      <div class="store-group-header">
+        <div class="store-group-name">
+          <span></span>
+          <span>Distribuidora Bellas Artes</span>
+          <span class="store-group-dist">2.1 km</span>
+        </div>
+        <div class="store-group-subtotal">Subtotal: <strong>$64.000</strong></div>
+      </div>
+
+      <div class="product-row">
+        <div class="product-img"></div>
+        <div class="product-info">
+          <div class="product-name">Acrílico Titan 200ml — Azul cobalto</div>
+          <div class="product-category">Pinturas · Stock: 15</div>
+        </div>
+        <div class="product-price">$32.000 <strong>c/u</strong></div>
+        <div class="qty-selector">
+          <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+          <span class="qty-val">2</span>
+          <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+        </div>
+        <div class="subtotal">$64.000</div>
+        <button class="remove-btn" onclick="removeRow(this)">🗑</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="empty-cart" id="empty-cart">
+    <div class="empty-illustration"></div>
+    <h3>Tu carrito está vacío</h3>
+    <p>Busca materiales artísticos y agrégalos aquí para reservarlos en tu papelería más cercana.</p>
+    <a href="geo_artlink.html" class="btn btn-primary"> Buscar materiales</a>
+  </div>
+
+
+  <div class="summary-card">
+    <h3>Resumen del pedido</h3>
+    <div class="summary-rows">
+      <div class="summary-row"><span>Papelería El Artista</span><strong>$75.400</strong></div>
+      <div class="summary-row"><span>Distribuidora Bellas Artes</span><strong>$64.000</strong></div>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-total">
+      <span class="summary-total-label">Total estimado</span>
+      <span class="summary-total-val">$139.400</span>
+    </div>
+    <div class="summary-note">
+        El pago se realiza directamente en cada tienda al momento de recoger tu pedido. ArtLink no procesa pagos.
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="window.location='confirmacion_artlink.html'">
+      Confirmar Reserva
+    </button>
+    <a href="geo_artlink.html" class="btn btn-ghost btn-full" style="margin-top:.5rem">Seguir comprando</a>
+  </div>
+
+</div>
+
+<script>
+function changeQty(btn, delta) {
+  const wrap = btn.closest('.qty-selector');
+  const valEl = wrap.querySelector('.qty-val');
+  let val = parseInt(valEl.textContent) + delta;
+  if (val < 1) val = 1;
+  valEl.textContent = val;
+}
+
+function removeRow(btn) {
+  const row = btn.closest('.product-row');
+  row.style.opacity = '0';
+  row.style.transform = 'translateX(20px)';
+  row.style.transition = 'all .3s';
+  setTimeout(() => {
+    row.remove();
+    checkEmpty();
+  }, 300);
+}
+
+function checkEmpty() {
+  const rows = document.querySelectorAll('.product-row');
+  if (rows.length === 0) {
+    document.getElementById('cart-items').style.display = 'none';
+    document.getElementById('empty-cart').classList.add('show');
+    document.getElementById('item-count').textContent = '0 productos';
+  }
+}
+</script>
+</body>
+</html>

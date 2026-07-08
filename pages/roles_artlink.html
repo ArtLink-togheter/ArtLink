@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtLink — Gestión de Roles</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    body { background: var(--bg-base); }
+    .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 64px); }
+    .sidebar { background: var(--bg-surface); border-right: 1px solid var(--border); padding: 1.5rem 1rem; }
+    .sidebar h3 { font-size: .75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .75rem; padding: 0 .5rem; }
+    .sidebar a { display: flex; align-items: center; gap: .6rem; padding: .65rem .75rem; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; font-size: .88rem; margin-bottom: .25rem; }
+    .sidebar a:hover, .sidebar a.active { background: rgba(124,58,237,.1); color: var(--purple-300); }
+    .main { padding: 2rem; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .page-header h1 { font-family: var(--font-display); font-size: 1.5rem; }
+    .panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.5rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: .65rem .85rem; font-size: .75rem; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    td { padding: .85rem; font-size: .88rem; border-bottom: 1px solid rgba(42,42,69,.4); vertical-align: middle; }
+    .modulos { font-size: .78rem; color: var(--text-muted); max-width: 280px; }
+    .locked { font-size: .72rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index_artlink.html" class="nav-logo">ArtLink</a>
+  <div class="nav-actions"><span class="badge badge-purple">Administrador</span><div class="avatar">AD</div></div>
+</nav>
+
+<div class="admin-layout">
+  <aside class="sidebar">
+    <h3>Módulos</h3>
+    <a href="admin_artlink.html"> Informe general</a>
+    <a href="roles_artlink.html" class="active"> Roles y permisos</a>
+    <a href="usuarios_artlink.html"> Usuarios</a>
+    <a href="moderacion_artlink.html"> Moderación</a>
+  </aside>
+
+  <main class="main">
+    <div class="page-header">
+      <h1>Gestión de Roles — RF-1.0 a RF-1.5</h1>
+      <button class="btn btn-primary btn-sm">+ Crear rol</button>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Módulos permitidos</th>
+            <th>Usuarios</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>Administrador</strong> <span class="locked"> Base</span></td>
+            <td>Control total de la plataforma</td>
+            <td class="modulos">usuarios, roles, catálogo, búsqueda, tiendas, pedidos, reportes, moderación</td>
+            <td>3</td>
+            <td><span class="badge badge-green">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm" disabled style="opacity:.4">Editar</button></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>Artista</strong> <span class="locked"> Base</span></td>
+            <td>Búsqueda, comparación y reserva de materiales</td>
+            <td class="modulos">búsqueda, tiendas, carrito, reservas, perfil</td>
+            <td>32</td>
+            <td><span class="badge badge-green">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm" disabled style="opacity:.4">Editar</button></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Papelería</strong> <span class="locked"> Base</span></td>
+            <td>Gestión de catálogo, tienda y pedidos recibidos</td>
+            <td class="modulos">catálogo, tienda, pedidos, perfil</td>
+            <td>12</td>
+            <td><span class="badge badge-green">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm" disabled style="opacity:.4">Editar</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:.78rem;color:var(--text-muted);margin-top:1rem">RN-1.2: No se puede modificar el nombre de los roles base. RN-1.3: No se puede inactivar un rol con usuarios activos asignados.</p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

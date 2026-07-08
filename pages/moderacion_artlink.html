@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtLink — Moderación de Productos</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    body { background: var(--bg-base); }
+    .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 64px); }
+    .sidebar { background: var(--bg-surface); border-right: 1px solid var(--border); padding: 1.5rem 1rem; }
+    .sidebar h3 { font-size: .75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .75rem; padding: 0 .5rem; }
+    .sidebar a { display: flex; align-items: center; gap: .6rem; padding: .65rem .75rem; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; font-size: .88rem; margin-bottom: .25rem; }
+    .sidebar a:hover, .sidebar a.active { background: rgba(124,58,237,.1); color: var(--purple-300); }
+    .main { padding: 2rem; }
+    .panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.5rem; }
+    .mod-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 1rem; align-items: center;
+      padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: .75rem;
+    }
+    .mod-row:hover { background: var(--bg-elevated); }
+    .mod-product { font-weight: 600; }
+    .mod-store { font-size: .82rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index_artlink.html" class="nav-logo">ArtLink</a>
+  <div class="nav-actions"><span class="badge badge-purple">Administrador</span><div class="avatar">AD</div></div>
+</nav>
+
+<div class="admin-layout">
+  <aside class="sidebar">
+    <h3>Módulos</h3>
+    <a href="admin_artlink.html"> Informe general</a>
+    <a href="roles_artlink.html"> Roles y permisos</a>
+    <a href="usuarios_artlink.html"> Usuarios</a>
+    <a href="moderacion_artlink.html" class="active"> Moderación</a>
+  </aside>
+
+  <main class="main">
+    <h1 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:1.25rem">Moderación de Contenido — RF-7.0</h1>
+
+    <div class="panel">
+      <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1.25rem">Revisar productos publicados. Al desactivar se registra en tabla <code>moderacion</code> y el trigger <code>trg_moderacion_desactiva_producto</code> cambia la disponibilidad.</p>
+
+      <div class="mod-row">
+        <div>
+          <div class="mod-product">Acrílico Titan 200ml — Blanco</div>
+          <div class="mod-store">Papelería El Artista · $32.000 · Stock: 0</div>
+        </div>
+        <div><span class="badge badge-yellow">Pinturas</span></div>
+        <div><span class="badge badge-red">Inactivo</span></div>
+        <div><button class="btn btn-success btn-sm">Reactivar</button></div>
+      </div>
+
+      <div class="mod-row">
+        <div>
+          <div class="mod-product">Delineador negro permanente</div>
+          <div class="mod-store">Papelería El Artista · $4.200 · Stock: 58</div>
+        </div>
+        <div><span class="badge badge-purple">Herramientas</span></div>
+        <div><span class="badge badge-green">Activo</span></div>
+        <div><button class="btn btn-danger btn-sm">Desactivar</button></div>
+      </div>
+
+      <div class="mod-row">
+        <div>
+          <div class="mod-product">Lienzo 40x50 cm — Tela tensada</div>
+          <div class="mod-store">Papelería El Artista · $18.500 · Stock: 24</div>
+        </div>
+        <div><span class="badge badge-blue">Lienzos</span></div>
+        <div><span class="badge badge-green">Activo</span></div>
+        <div><button class="btn btn-danger btn-sm">Desactivar</button></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

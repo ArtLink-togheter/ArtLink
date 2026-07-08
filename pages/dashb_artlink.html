@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtLink — Panel Papelería</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    body { background: var(--bg-base); }
+
+    .page-content { padding: 1.5rem 2rem; max-width: 1300px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+
+    /* Store profile */
+    .store-profile {
+      display: grid;
+      grid-template-columns: 1fr 1fr 240px;
+      gap: 1.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+    }
+
+    .store-info h2 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: .25rem; }
+    .store-meta { display: flex; flex-direction: column; gap: .45rem; margin-top: .75rem; }
+    .store-meta-item { display: flex; align-items: center; gap: .6rem; font-size: .88rem; color: var(--text-secondary); }
+    .store-meta-item .ico { font-size: 1rem; }
+
+    .store-stats { display: flex; flex-direction: column; gap: .75rem; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: .85rem 1rem;
+    }
+    .stat-box .stat-val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+    .stat-box .stat-lbl { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .stat-purple .stat-val { background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* Map thumbnail */
+    .map-thumb {
+      background: #0f1424;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+    .map-thumb-inner {
+      width: 100%;
+      height: 100%;
+      min-height: 150px;
+      background:
+        linear-gradient(rgba(30,30,60,.7) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,30,60,.7) 1px, transparent 1px),
+        #0a0a18;
+      background-size: 25px 25px;
+      position: relative;
+    }
+    .map-thumb-pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      background: var(--pink-500);
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 5px rgba(236,72,153,.3);
+    }
+    .map-thumb-label {
+      position: absolute;
+      bottom: .5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: .72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Section headers */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .section-header h3 { font-family: var(--font-display); font-size: 1.1rem; }
+    .section-header span { font-size: .82rem; color: var(--text-muted); }
+
+    /* Products table */
+    .table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.5rem;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      text-align: left;
+      padding: .65rem .85rem;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td {
+      padding: .85rem;
+      font-size: .9rem;
+      border-bottom: 1px solid rgba(42,42,69,.5);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(124,58,237,.04); }
+
+    .product-name { font-weight: 500; }
+    .product-price { font-weight: 700; }
+
+    /* Stock pill */
+    .stock-pill {
+      display: inline-block;
+      padding: .2rem .65rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .stock-ok  { background: rgba(16,185,129,.12); color: #34d399; }
+    .stock-low { background: rgba(245,158,11,.12);  color: #fbbf24; }
+    .stock-out { background: rgba(239,68,68,.12);   color: #f87171; }
+
+    /* Orders section */
+    .orders-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .order-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 1fr auto auto;
+      gap: 1rem;
+      align-items: center;
+      padding: .9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: .6rem;
+      transition: background .2s;
+    }
+    .order-row:hover { background: var(--bg-elevated); }
+
+    .order-id { font-family: var(--font-display); font-weight: 700; font-size: .9rem; color: var(--purple-300); }
+    .order-date { font-size: .75rem; color: var(--text-muted); margin-top: .15rem; }
+    .order-artist { font-weight: 500; font-size: .9rem; }
+    .order-artist-role { font-size: .75rem; color: var(--text-muted); }
+    .order-products { font-size: .85rem; color: var(--text-secondary); }
+    .order-total { font-weight: 700; font-size: 1rem; white-space: nowrap; }
+
+    .order-actions { display: flex; gap: .4rem; flex-wrap: nowrap; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index_artlink.html" class="nav-logo">ArtLink</a>
+  <ul class="nav-links">
+    <li><a href="dashb_artlink.html" class="active">Mi tienda</a></li>
+    <li><a href="pedidos_artlink.html">Pedidos</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="bell-btn">
+       
+      <span class="bell-badge">4</span>
+    </button>
+    <div class="avatar">PE</div>
+  </div>
+</nav>    
+
+<div class="page-content">
+
+  <!-- STORE PROFILE -->
+  <div class="store-profile">
+    <div class="store-info">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+        <div style="width:48px;height:48px;border-radius:var(--radius-md);background:var(--gradient-main);display:flex;align-items:center;justify-content:center;font-size:1.4rem"></div>
+        <div>
+          <h2>Papelería El Artista</h2>
+          <div class="badge badge-green">Tienda activa</div>
+        </div>
+      </div>
+      <div class="store-meta">
+          <div class="store-meta-item"><span class="ico"></span> Cr 45 #52-30, Laureles, Medellín</div>
+        <div class="store-meta-item"><span class="ico"></span> +57 300 123 4567</div>
+        <div class="store-meta-item"><span class="ico"></span> Lun – Sáb, 8:00 am – 7:00 pm</div>
+        <div class="store-meta-item"><span class="ico"></span> elartista@correo.com</div>
+      </div>
+      <div style="margin-top:1rem;display:flex;gap:.5rem">
+        <button class="btn btn-outline btn-sm"> Editar perfil</button>
+        <button class="btn btn-outline btn-sm"> Actualizar ubicación</button>
+      </div>
+    </div>
+
+    <div class="store-stats">
+      <div class="stat-row">
+        <div class="stat-box stat-purple">
+          <div class="stat-val">38</div>
+          <div class="stat-lbl">Productos activos</div>
+        </div>
+        <div class="stat-box stat-purple">
+          <div class="stat-val">12</div>
+          <div class="stat-lbl">Pedidos pendientes</div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--pink-400)">247</div>
+          <div class="stat-lbl">Visitas este mes</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:#34d399">$1.4M</div>
+          <div class="stat-lbl">Ventas confirmadas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-thumb">
+      <div class="map-thumb-inner">
+        <div class="map-thumb-pin"></div>
+        <div class="map-thumb-label">Laureles, Medellín</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS TABLE -->
+  <div class="table-wrap">
+    <div class="section-header">
+      <h3> Catálogo de productos</h3>
+      <button class="btn btn-primary btn-sm">+ Agregar producto</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Disponible</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="product-name">Lienzo 40x50 cm — Tela tensada</div></td>
+          <td><span class="badge badge-blue">Lienzos</span></td>
+          <td><div class="product-price">$18.500</div></td>
+          <td><span class="stock-pill stock-ok">24 und</span></td>
+          <td>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+          </td>
+          <td><button class="btn btn-ghost btn-sm"></button></td>
+        </tr> 
+        <tr>
+          <td><div class="product-name">Delineador negro permanente</div></td>
+          <td><span class="badge badge-purple">Herramientas</span></td>
+          <td><div class="product-price">$4.200</div></td>
+          <td><span class="stock-pill stock-ok">58 und</span></td>
+          <td>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+          </td>
+          <td><button class="btn btn-ghost btn-sm"></button></td>
+        </tr>
+        <tr>
+          <td><div class="product-name">Sketchbook A4 — 120 hojas</div></td>
+          <td><span class="badge badge-green">Sketchbooks</span></td>
+          <td><div class="product-price">$28.000</div></td>
+          <td><span class="stock-pill stock-low">3 und</span></td>
+          <td>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+          </td>
+          <td><button class="btn btn-ghost btn-sm"></button></td>
+        </tr>
+        <tr>
+          <td><div class="product-name">Acrílico Titan 200ml — Blanco</div></td>
+          <td><span class="badge badge-yellow">Pinturas</span></td>
+          <td><div class="product-price">$32.000</div></td>
+          <td><span class="stock-pill stock-out">0 und</span></td>
+          <td>
+            <label class="toggle">
+              <input type="checkbox" />
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+          </td>
+          <td><button class="btn btn-ghost btn-sm"></button></td>
+        </tr>
+        <tr>
+          <td><div class="product-name">Bitácora cuero A5 — 200 hojas</div></td>
+          <td><span class="badge badge-green">Sketchbooks</span></td>
+          <td><div class="product-price">$45.000</div></td>
+          <td><span class="stock-pill stock-ok">11 und</span></td>
+          <td>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+          </td>
+          <td><button class="btn btn-ghost btn-sm"></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RECENT ORDERS -->
+  <div class="orders-wrap">
+    <div class="section-header">
+      <h3> Pedidos recientes</h3>
+      <a href="pedidos_artlink.html" style="font-size:.85rem;color:var(--purple-400);text-decoration:none">Ver todos →</a>
+    </div>
+
+    <div class="order-row">
+      <div>
+        <div class="order-id">#00142</div>
+        <div class="order-date">Hoy, 2:35 pm</div>
+      </div>
+      <div>
+        <div class="order-artist">Valentina Ríos</div>
+        <div class="order-artist-role">Artista</div>
+      </div>
+      <div class="order-products">Lienzo 40x50 x2 · Delineador x5</div>
+      <div class="order-total">$52.000</div>
+      <div>
+        <span class="badge badge-yellow">Pendiente</span>
+      </div>
+      <div class="order-actions">
+        <button class="btn btn-success btn-sm">Confirmar</button>
+        <button class="btn btn-danger btn-sm">✕</button>
+      </div>
+    </div>
+
+    <div class="order-row">
+      <div>
+        <div class="order-id">#00141</div>
+        <div class="order-date">Hoy, 11:18 am</div>
+      </div>
+      <div>
+        <div class="order-artist">Sebastián Mora</div>
+        <div class="order-artist-role">Artista</div>
+      </div>
+      <div class="order-products">Sketchbook A4 x1 · Acrílico x3</div>
+      <div class="order-total">$124.000</div>
+      <div>
+        <span class="badge badge-blue">Confirmado</span>
+      </div>
+      <div class="order-actions">
+        <button class="btn btn-warning btn-sm">Listo ✓</button>
+        <button class="btn btn-danger btn-sm">✕</button>
+      </div>
+    </div>
+
+    <div class="order-row">
+      <div>
+        <div class="order-id">#00139</div>
+        <div class="order-date">Ayer, 4:50 pm</div>
+      </div>
+      <div>
+        <div class="order-artist">Mariana López</div>
+        <div class="order-artist-role">Artista</div>
+      </div>
+      <div class="order-products">Bitácora cuero x2</div>
+      <div class="order-total">$90.000</div>
+      <div>
+        <span class="badge badge-green">Listo para recoger</span>
+      </div>
+      <div class="order-actions">
+        <button class="btn btn-ghost btn-sm" style="opacity:.4" disabled>Listo ✓</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
